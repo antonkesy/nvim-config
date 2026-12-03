@@ -75,17 +75,23 @@ if vim.fn.executable("lazygit") == 1 then
   map("n", "<leader>gg", function()
     switch("lazygit")
   end, { desc = "Lazygit" })
-  -- <C-/> arrives as <C-_> in most terminals
-  map({ "n", "t" }, "<C-/>", function()
-    switch("lazygit")
-  end, { desc = "Toggle Lazygit" })
-  map({ "n", "t" }, "<C-_>", function()
-    switch("lazygit")
-  end, { desc = "Toggle Lazygit" })
 end
 
 -- qucik 'no highlight'
 vim.keymap.set("n", "<leader>h", "<cmd>noh<CR>", { desc = "Clear search highlight" })
+
+-- Plain shell terminal (<C-/>, which arrives as <C-_> in most terminals)
+terms.shell = {
+  match = nil,
+  open = function()
+    Snacks.terminal.toggle(nil, { cwd = vim.fn.getcwd() })
+  end,
+}
+for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
+  map({ "n", "t" }, lhs, function()
+    switch("shell")
+  end, { desc = "Toggle terminal" })
+end
 
 -- Claude Code terminal (prefer gnai-claude wrapper for auth, e.g. on WSL)
 local claude_cmd = vim.fn.executable("gnai-claude") == 1 and "gnai-claude"
