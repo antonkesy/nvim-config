@@ -31,3 +31,11 @@ if claude_cmd then
     Snacks.terminal.toggle(claude_cmd, { cwd = vim.fn.getcwd() })
   end, { desc = "Toggle Claude terminal" })
 end
+
+-- Antigravity CLI terminal toggle (overrides <C-]> tag jump; use gd instead)
+if vim.fn.executable("agy") == 1 then
+  map({ "n", "t" }, "<C-]>", function()
+    -- luacheck: globals Snacks
+    Snacks.terminal.toggle("agy", { cwd = vim.fn.getcwd() })
+  end, { desc = "Toggle Antigravity terminal" })
+end
