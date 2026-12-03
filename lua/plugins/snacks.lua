@@ -10,7 +10,7 @@ local function explorer_yank(picker, fmt)
     table.insert(files, fmt(Snacks.picker.util.path(item)))
   end
   picker.list:set_selected() -- clear selection
-  vim.fn.setreg(vim.v.register or "+", table.concat(files, "\n"), "l")
+  vim.fn.setreg(vim.v.register or "+", table.concat(files, "\n"), "c")
   Snacks.notify.info("Yanked " .. #files .. " files")
 end
 
