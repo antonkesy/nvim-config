@@ -19,6 +19,10 @@ local function panel(cmd, opts, open)
   return function()
     local o = opts()
     local target = Snacks.terminal.get(cmd, vim.tbl_extend("force", o, { create = false }))
+    -- snacks may still return an exited terminal
+    if target and not target:buf_valid() then
+      target = nil
+    end
     if target and target:valid() and target.win == vim.api.nvim_get_current_win() then
       target:hide()
       return
